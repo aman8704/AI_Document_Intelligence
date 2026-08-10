@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Askwise — AI Document Intelligence</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Askwise home"><span class="brand-mark">✦</span><span>askwise</span></a>
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="workspace-card"><span class="workspace-icon">⌁</span><span><strong>Research space</strong><small>Local knowledge base</small></span></div>
+        <nav aria-label="Primary navigation"><a class="nav-item active" href="#chat"><span>◈</span> Ask your documents</a><a class="nav-item" href="#documents"><span>▤</span> Sources</a></nav>
+        <div class="sidebar-footer"><span class="status-dot"></span><span>Private &amp; local</span></div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div><p class="overline">AI DOCUMENT INTELLIGENCE</p><h1>Ask anything about your files.</h1></div>
+          <div class="connection"><span class="status-dot"></span> Ready to search</div>
+        </header>
+
+        <div class="content-grid">
+          <section id="chat" class="chat-panel" aria-labelledby="chat-title">
+            <div class="panel-heading"><div><h2 id="chat-title">New conversation</h2><p>Your answers are grounded in the documents you add.</p></div><span class="model-pill">● Local AI</span></div>
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+              <div class="welcome-state"><div class="welcome-orb">✦</div><h3>What would you like to know?</h3><p>Upload a PDF, then ask for a summary, key findings, details, or comparisons.</p><div class="suggestions"><button type="button" class="suggestion">Summarize this document</button><button type="button" class="suggestion">What are the key takeaways?</button></div></div>
+            </div>
+            <form id="chat-form" class="chat-form">
+              <label class="sr-only" for="question">Ask a question</label>
+              <input id="question" type="text" maxlength="2000" placeholder="Ask a question about your sources..." required autocomplete="off" />
+              <button id="send-button" class="send-button" type="submit" aria-label="Send question"><span>Send</span><b>↑</b></button>
+            </form>
+            <p id="chat-status" class="status" role="status"></p>
+            <p class="input-note">Askwise can make mistakes. Check important information in the source.</p>
+          </section>
+
+          <aside class="sources-panel" id="documents" aria-label="Document sources">
+            <section class="source-section upload-section" aria-labelledby="upload-title">
+              <div class="mini-heading"><div class="heading-icon">↑</div><div><h2 id="upload-title">Add sources</h2><p>PDF files up to your local limit</p></div></div>
+              <form id="upload-form">
+                <label class="dropzone" for="pdf-file"><span class="upload-icon">⇧</span><strong>Choose a PDF</strong><small>or drag and drop it here</small><input id="pdf-file" name="file" type="file" accept="application/pdf,.pdf" required /></label>
+                <p id="selected-file" class="selected-file">No file selected</p>
+                <button id="upload-button" class="wide-button" type="submit">Add to workspace</button>
+              </form>
+              <p id="upload-status" class="status" role="status"></p>
+            </section>
+
+            <section class="source-section documents-section" aria-labelledby="documents-title">
+              <div class="documents-heading"><div><h2 id="documents-title">Your sources</h2><p id="document-count">No documents yet</p></div><button id="clear-button" class="icon-button" type="button" aria-label="Clear documents" title="Clear documents">⌫</button></div>
+              <ul id="document-list" class="document-list"><li class="empty">Your uploaded PDFs will appear here.</li></ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
